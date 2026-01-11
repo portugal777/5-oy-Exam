@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Showcase - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            margin-bottom: 50px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .hero {
+            text-align: center;
+            color: white;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Cars Feed Styling */
+        .cars-section {
+            margin-top: 50px;
+            color: white;
+        }
+
+        .section-title {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .filter-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 16px;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .filters-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filters-row select {
+            flex: 1;
+            min-width: 150px;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .filters-row select option {
+            background: #764ba2;
+            color: white;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .car-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .car-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .car-content {
+            padding: 20px;
+        }
+
+        .car-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .car-name {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .like-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.2s, color 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .like-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .like-btn.liked {
+            color: #ff4757;
+        }
+
+        .likes-count {
+            font-size: 12px;
+            margin-top: -5px;
+        }
+
+        .car-details {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+
+        .car-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: #667eea;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 80px;
+        }
+
+        .feature-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        footer {
+            margin-top: auto;
+            background-color: rgba(0, 0, 0, 0.2);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Car Showcase</h1>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="profile.html">Profile</a>
+                    <a href="login.html">Login</a>
+                    <a href="register.html">Register</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <h1>Welcome to Car Showcase</h1>
+                <p>Your ultimate platform for managing and showcasing cars</p>
+                <div class="cta-buttons">
+                    <a href="register.html" class="btn btn-primary">Get Started</a>
+                </div>
+            </section>
+
+            <section id="cars-feed" class="cars-section">
+                <h2 class="section-title">Explore Cars</h2>
+
+                <div class="filter-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search by name or brand...">
+                    </div>
+                    <div class="filters-row">
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                        </select>
+                        <select id="brandFilter">
+                            <option value="">All Brands</option>
+                        </select>
+                        <select id="priceSort">
+                            <option value="">Sort by Price</option>
+                            <option value="price:asc">Price: Low to High</option>
+                            <option value="price:desc">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="cars-grid" id="carsGrid">
+                    <!-- Cars will be injected here -->
+                    <p>Loading cars...</p>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="feature-card">
+                    <h3>Easy Management</h3>
+                    <p>Manage your car inventory with an intuitive admin panel. Add, edit, and delete cars with just a few clicks.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Category System</h3>
+                    <p>Organize cars into categories for better navigation and filtering. Perfect for showcasing different car types.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Secure Authentication</h3>
+                    <p>Built-in user authentication with email verification, role-based access control, and secure password management.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Advanced Filtering</h3>
+                    <p>Filter cars by category, fuel type, price range, and more. Find exactly what you're looking for.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>User Roles</h3>
+                    <p>Multiple user roles (User, Admin, SuperAdmin) with different permissions and access levels.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Modern UI</h3>
+                    <p>Beautiful and responsive user interface that works seamlessly on all devices.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Car Showcase API. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentUserId = null;
+        let allCars = [];
+
+        async function init() {
+            await fetchProfile();
+            await loadCategories();
+            await loadCars();
+            setupEventListeners();
+        }
+
+        async function fetchProfile() {
+            try {
+                const response = await fetch('/get-profile');
+                if (response.ok) {
+                    const data = await response.json();
+                    currentUserId = data.user._id;
+                }
+            } catch (error) {
+                console.error('Not logged in');
+            }
+        }
+
+        async function loadCategories() {
+            try {
+                const response = await fetch('/categories');
+                const data = await response.json();
+                const select = document.getElementById('categoryFilter');
+
+                // Assuming data is an array or has a categories property
+                const categories = Array.isArray(data) ? data : (data.categories || []);
+
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat._id;
+                    option.textContent = cat.name;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+
+        async function loadCars() {
+            try {
+                const categoryId = document.getElementById('categoryFilter').value;
+                const brand = document.getElementById('brandFilter').value;
+                const sort = document.getElementById('priceSort').value;
+                const search = document.getElementById('searchInput').value.toLowerCase();
+
+                let url = '/cars?';
+                if (categoryId) url += `category_id=${categoryId}&`;
+                if (brand) url += `brand=${brand}&`;
+                if (sort) url += `sort=${sort}&`;
+
+                const response = await fetch(url);
+                const data = await response.json();
+                allCars = data.cars || [];
+
+                // Filter by search locally since the backend might not have full-text search implemented
+                let filteredCars = allCars;
+                if (search) {
+                    filteredCars = allCars.filter(car =>
+                        (car.name?.toLowerCase() || "").includes(search) ||
+                        (car.brand?.toLowerCase() || "").includes(search)
+                    );
+                }
+
+                updateBrandFilter(allCars);
+                renderCars(filteredCars);
+            } catch (error) {
+                console.error('Error loading cars:', error);
+            }
+        }
+
+        function updateBrandFilter(cars) {
+            const brandSelect = document.getElementById('brandFilter');
+            const currentBrand = brandSelect.value;
+            const brands = [...new Set(cars.map(car => car.brand))];
+
+            brandSelect.innerHTML = '<option value="">All Brands</option>';
+            brands.sort().forEach(brand => {
+                const option = document.createElement('option');
+                option.value = brand;
+                option.textContent = brand;
+                if (brand === currentBrand) option.selected = true;
+                brandSelect.appendChild(option);
+            });
+        }
+
+        function renderCars(cars) {
+            const grid = document.getElementById('carsGrid');
+
+            if (cars.length === 0) {
+                grid.innerHTML = '<p>No cars match your criteria.</p>';
+                return;
+            }
+
+            grid.innerHTML = cars.map(car => {
+                const isLiked = currentUserId && car.likes && car.likes.includes(currentUserId);
+                const likesCount = car.likes ? car.likes.length : 0;
+                const imageUrl = Array.isArray(car.image_url) ? car.image_url[0] : (car.image_url || 'https://via.placeholder.com/400x250?text=No+Image');
+
+                return `
+                    <div class="car-card">
+                        <a href="car-details.html?id=${car._id}">
+                            <img src="${imageUrl}" alt="${car.name || 'Car'}" class="car-image">
+                        </a>
+                        <div class="car-content">
+                            <div class="car-header">
+                                <a href="car-details.html?id=${car._id}" style="text-decoration: none; color: inherit;">
+                                    <div class="car-name">${car.brand || ''} ${car.name || ''}</div>
+                                </a>
+                                <button class="like-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${car._id}', this)">
+                                    ❤
+                                    <span class="likes-count">${likesCount}</span>
+                                </button>
+                            </div>
+                            <div class="car-details">
+                                ${car.year || 'N/A'} | ${(car.fuel_type || 'N/A').toUpperCase()} | ${(car.mileage || 0).toLocaleString()} km
+                            </div>
+                            <div class="car-footer">
+                                <span>$${(car.price || 0).toLocaleString()}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setupEventListeners() {
+            document.getElementById('categoryFilter').addEventListener('change', loadCars);
+            document.getElementById('brandFilter').addEventListener('change', loadCars);
+            document.getElementById('priceSort').addEventListener('change', loadCars);
+
+            let debounceTimer;
+            document.getElementById('searchInput').addEventListener('input', () => {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(loadCars, 300);
+            });
+        }
+
+        async function toggleLike(carId, btn) {
+            if (!currentUserId) {
+                alert('Please login to like cars');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            try {
+                const response = await fetch(\`/cars/\${carId}/like\`, { method: 'POST' });
+                if (!response.ok) throw new Error('Failed to toggle like');
+
+                const data = await response.json();
+                const countEl = btn.querySelector('.likes-count');
+
+                if (data.liked) {
+                    btn.classList.add('liked');
+                } else {
+                    btn.classList.remove('liked');
+                }
+                countEl.textContent = data.likesCount;
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

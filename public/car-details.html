@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details - Car Showcase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .car-details-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .car-details-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .car-image-section {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            background: #eee;
+            position: relative;
+        }
+
+        .car-image-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .car-info-section {
+            padding: 40px;
+        }
+
+        .car-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .brand-model {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .price {
+            font-size: 28px;
+            color: #4cd137;
+            font-weight: bold;
+        }
+
+        .like-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 32px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+            transition: transform 0.2s, background 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .like-btn.liked {
+            color: #ff4757;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .spec-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .spec-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+
+        .spec-value {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .description-box {
+            margin-top: 30px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .description-box h3 {
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 5px;
+        }
+
+        #loading {
+            text-align: center;
+            font-size: 24px;
+            margin: 100px 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: white;
+            text-decoration: none;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .back-btn:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Car Showcase</h1>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="profile.html">Profile</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <a href="javascript:history.back()" class="back-btn">← Back to Gallery</a>
+
+        <div id="loading">Loading car details...</div>
+
+        <div id="detailsContent" style="display: none;">
+            <div class="car-details-container">
+                <div class="car-image-section">
+                    <img id="carImage" src="" alt="Car Image">
+                </div>
+                <div class="car-info-section">
+                    <div class="car-header">
+                        <div>
+                            <div class="brand-model" id="brandModel">Brand Model</div>
+                            <div class="price" id="carPrice">$0</div>
+                        </div>
+                        <button class="like-btn" id="likeBtn">
+                            ❤
+                            <span style="font-size: 12px; margin-top: -5px;" id="likesCount">0</span>
+                        </button>
+                    </div>
+
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <div class="spec-label">Year</div>
+                            <div class="spec-value" id="carYear">2024</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Mileage</div>
+                            <div class="spec-value" id="carMileage">0 km</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Fuel Type</div>
+                            <div class="spec-value" id="carFuel">Petrol</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Transmission</div>
+                            <div class="spec-value" id="carTransmission">Automatic</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Engine</div>
+                            <div class="spec-value" id="carEngine">2.0L</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Color</div>
+                            <div class="spec-value" id="carColor">Black</div>
+                        </div>
+                    </div>
+
+                    <div class="description-box">
+                        <h3>Description</h3>
+                        <p id="carDescription">No description available.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const carId = urlParams.get('id');
+        let currentUserId = null;
+
+        async function fetchProfile() {
+            try {
+                const response = await fetch('/get-profile');
+                if (response.ok) {
+                    const data = await response.json();
+                    currentUserId = data.user._id;
+                }
+            } catch (error) {}
+        }
+
+        async function loadCarDetails() {
+            if (!carId) {
+                document.getElementById('loading').textContent = 'Car not found.';
+                return;
+            }
+
+            try {
+                await fetchProfile();
+                const response = await fetch(`/cars/${carId}`);
+                if (!response.ok) throw new Error('Car not found');
+
+                const data = await response.json();
+                const car = data.car || data; // Handle both direct object and {car: {}}
+
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('detailsContent').style.display = 'block';
+
+                document.getElementById('carImage').src = car.image_url || 'https://via.placeholder.com/800x600?text=No+Image';
+                document.getElementById('brandModel').textContent = `${car.brand} ${car.name} ${car.model}`;
+                document.getElementById('carPrice').textContent = `$${car.price.toLocaleString()}`;
+                document.getElementById('carYear').textContent = car.year;
+                document.getElementById('carMileage').textContent = `${car.mileage.toLocaleString()} km`;
+                document.getElementById('carFuel').textContent = car.fuel_type.toUpperCase();
+                document.getElementById('carTransmission').textContent = car.transmission.toUpperCase();
+                document.getElementById('carEngine').textContent = car.engine;
+                document.getElementById('carColor').textContent = car.color;
+                document.getElementById('carDescription').textContent = car.description || 'No description available for this car.';
+
+                const likesCountEl = document.getElementById('likesCount');
+                likesCountEl.textContent = car.likes.length;
+
+                const likeBtn = document.getElementById('likeBtn');
+                if (currentUserId && car.likes.includes(currentUserId)) {
+                    likeBtn.classList.add('liked');
+                }
+
+                likeBtn.onclick = () => toggleLike(car._id, likeBtn);
+
+            } catch (error) {
+                document.getElementById('loading').textContent = error.message;
+            }
+        }
+
+        async function toggleLike(id, btn) {
+            if (!currentUserId) {
+                alert('Please login to like cars');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/cars/${id}/like`, { method: 'POST' });
+                const data = await response.json();
+
+                if (data.liked) {
+                    btn.classList.add('liked');
+                } else {
+                    btn.classList.remove('liked');
+                }
+                document.getElementById('likesCount').textContent = data.likesCount;
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        loadCarDetails();
+    </script>
+</body>
+</html>

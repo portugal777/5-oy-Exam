@@ -1,0 +1,25 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 30
+    },
+    "auditLog": "C:\\Users\\SonGoku\\Desktop\\5-oy 10-dars\\logs\\.48eaee7e72f94dc5898d5efd50a944d3f8da9344-audit.json",
+    "files": [
+        {
+            "date": 1767797514840,
+            "name": "C:\\Users\\SonGoku\\Desktop\\5-oy 10-dars\\logs\\error-logs-2026-01-07.log",
+            "hash": "e918a10bad6a5c6941d29785e694a799fddd162311e3fb92538405756587d92a"
+        },
+        {
+            "date": 1768046418502,
+            "name": "C:\\Users\\SonGoku\\Desktop\\5-oy 10-dars\\logs\\error-logs-2026-01-10.log",
+            "hash": "74e074def39f1582fb3b6949e2d7c7b8a6528148208bd3ab6ab13ca267d4c82f"
+        },
+        {
+            "date": 1768073891528,
+            "name": "C:\\Users\\SonGoku\\Desktop\\5-oy 10-dars\\logs\\error-logs-2026-01-11.log",
+            "hash": "c5db1db28227e029b08f461a9a0569a896d4a2088a784d5cd7630cf23f0e0e68"
+        }
+    ],
+    "hashType": "sha256"
+}
